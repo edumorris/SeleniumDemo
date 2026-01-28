@@ -1,8 +1,13 @@
 @web-ui
-Feature: # Enter feature name here
-  # Enter feature description here
+Feature: Framework Test & Background
+  This feature tests the basic dependencies and working of the framework
 
-  @wip
-  Scenario: # Enter scenario name here
-    Given user opens the 'the-internet' page
-    Then the title 'Welcome to the-internet' should exists
+  Background:
+    Given user opens the "the_internet_url" page
+
+  Scenario: The Internet Homepage Title Check
+    Then the title "Welcome to the-internet" should exists
+
+  Scenario: Failing test homepage check
+    # This test should fail
+    Then the title "Welcome to the internet" should exists

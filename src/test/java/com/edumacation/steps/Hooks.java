@@ -3,6 +3,7 @@ package com.edumacation.steps;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
+import org.junit.Assume;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
@@ -15,10 +16,16 @@ public class Hooks {
     @Before("@web-ui") // From cucumber
     public void setupDriver() {
         // Implicit Wait
-        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 
         // Maximize window size
         getDriver().manage().window().maximize();
+    }
+
+    @Before("@skip-scenario")
+    public void skipScenario(Scenario scenario) {
+        System.out.println("Skip scenario: " + scenario.getName());
+        Assume.assumeTrue(false);
     }
 
     @After("@web-ui")
